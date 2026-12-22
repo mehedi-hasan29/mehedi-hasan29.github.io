@@ -15,19 +15,18 @@
 <meta name="twitter:image" content="https://mehedi-hasan29.github.io/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Notes" href="https://mehedi-hasan29.github.io/feed.xml">
 <meta name="author" content="MD. Mehedi Hasan Moon">
-<meta name="theme-color" content="#191339">
+<meta name="theme-color" content="#0E0F11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23141642%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%275%27 fill=%27%239B87FF%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%275%27 fill=%27%235CD79C%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preload" href="../assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="../assets/fonts.css" rel="stylesheet">
 <style>
 /* ============ spectral token system ============ */
 :root{
-  --violet:#9B87FF;
-  --indigo:#7FA6FF;
-  --cyan:#5FD0E8;
-  --teal:#4FD5C0;
-  --green:#5CD79C;
+  --violet:#68B2FF;
+  --indigo:#68B2FF;
+  --cyan:#FF965C;
+  --teal:#FF965C;
+  --green:#A9D4FF;
 
   --paper:#ECEAF4;
   --soft:#C3C2D6;
@@ -75,7 +74,7 @@ sub{ font-size:.66em; }
 .rail{
   position:fixed; left:20px; top:110px; bottom:52px; width:3px;
   border-radius:3px; z-index:40;
-  background:linear-gradient(180deg,#9B87FF 0%,#7FA6FF 30%,#5FD0E8 55%,#4FD5C0 78%,#5CD79C 100%);
+  background:linear-gradient(180deg,#68B2FF 0%,#68B2FF 30%,#FF965C 55%,#FF965C 78%,#A9D4FF 100%);
   opacity:.28;
 }
 .rail-marker{
@@ -121,7 +120,7 @@ sub{ font-size:.66em; }
   margin:26px 0 0; max-width:27ch; text-wrap:balance;
 }
 .hero h1 em{ font-style:normal; color:var(--green);
-  text-shadow:0 0 38px rgba(92,215,156,.5),0 0 12px rgba(92,215,156,.25); }
+  text-shadow:0 0 38px rgba(169,212,255,.5),0 0 12px rgba(169,212,255,.25); }
 .lede{
   font-size:1.18rem; font-weight:300; color:var(--soft);
   max-width:58ch; margin:32px 0 0;
@@ -349,7 +348,7 @@ sub{ font-size:.66em; }
 .fig figcaption em{ font-style:normal; color:var(--soft); }
 
 .hole{ stroke:var(--indigo); fill:var(--indigo); }
-.elec{ stroke:#FF8A6B; fill:#FF8A6B; }
+.elec{ stroke:#FF965C; fill:#FF965C; }
 .deck{ fill:rgba(236,234,244,.04); stroke:rgba(236,234,244,.28); stroke-width:1.4; }
 .dline{ stroke:var(--paper); stroke-width:1.2; stroke-dasharray:4 4; fill:none; }
 
@@ -403,7 +402,7 @@ sub{ font-size:.66em; }
 .article strong{ color:var(--paper); font-weight:500; }
 .article code{
   font-family:var(--mono); font-size:.86em; color:var(--cyan);
-  background:rgba(95,208,232,.09); padding:2px 6px; border-radius:4px;
+  background:rgba(255,150,92,.09); padding:2px 6px; border-radius:4px;
 }
 .article pre{
   font-family:var(--mono); font-size:13px; line-height:1.75; color:var(--soft);
@@ -458,6 +457,7 @@ sub{ font-size:.66em; }
 .byline .dot{ opacity:.5; padding:0 6px; }
 @media print{ .progress{ display:none !important; } }
 </style>
+<link href="../assets/site.css" rel="stylesheet">
 </head>
 <body style="--accent:var(--cyan)">
 
@@ -550,6 +550,94 @@ K = ∫∫ φ_H(r₁) φ_L(r₁) · (1/r₁₂) · φ_H(r₂) φ_L(r₂) dr₁ d
     Charge-transfer energies are a known weak point of TD-DFT with global hybrids. These functionals tend to underestimate them badly. The electron and hole sit far apart. The functional misses the correct −1/R long-range behaviour. Range-separated hybrids are the standard fix. The Tamm-Dancoff approximation is a separate issue. It is often used to avoid triplet instabilities. TDA gives higher triplet energies than full TD-DFT. Full TD-DFT can put triplets too low near an instability. So the choice can move &#916;E<sub>ST</sub> a lot. In my emitter, it moved a local triplet strongly. It barely changed the charge-transfer gap. Both choices move the number you care about. So both belong in the methods, not the supplement.
   </div>
 
+  <div class="explorer">
+        <div class="exp-top">
+          <h2>Try the window</h2>
+          <span>Interactive. Drag the slider.</span>
+        </div>
+        <p class="exp-intro">The textbook picture goes like this. Pull donor and acceptor apart and the gap collapses. That is what TADF needs. Keep pulling and the coupling collapses too. That coupling lets the molecule emit and lets spin flip. Both failures are quiet. The useful window is narrow.</p>
+
+        <div class="exp-slider">
+          <label for="dslider">Separation</label>
+          <input id="dslider" type="range" min="2.8" max="5.5" step="0.02" value="3.80"
+                 aria-label="Donor-acceptor separation in angstroms">
+          <output class="exp-d" id="dout">3.80 &#197;</output>
+        </div>
+
+        <div class="exp-grid">
+          <svg class="expfig" viewBox="10 12 200 190" role="img" aria-label="Two stacked ring planes whose separation follows the slider.">
+            <ellipse id="deckA" cx="110" cy="70" rx="72" ry="15" fill="rgba(255,150,92,.10)" stroke="#FF965C" stroke-width="1.8"/>
+            <ellipse id="deckD" cx="110" cy="150" rx="72" ry="15" fill="rgba(104,178,255,.10)" stroke="#68B2FF" stroke-width="1.8"/>
+            <line id="dimline" x1="110" y1="70" x2="110" y2="150" stroke="#A9D4FF" stroke-width="1.2" stroke-dasharray="3 3" opacity=".8"/>
+            <circle id="carrier" cx="110" cy="150" r="5" fill="#A9D4FF"/>
+            <text class="note c" x="110" y="26" text-anchor="middle">ACCEPTOR</text>
+            <text class="note v" x="110" y="196" text-anchor="middle">DONOR</text>
+          </svg>
+
+          <svg class="expfig" viewBox="26 8 366 202" role="img" aria-label="Curves of the singlet-triplet gap and the relative RISC rate against separation, with the useful window shaded.">
+            <rect id="win" x="144.9" y="24" width="49.9" height="166" fill="#A9D4FF" opacity=".10"/>
+            <line x1="44" y1="190" x2="384" y2="190" stroke="rgba(236,234,244,.28)" stroke-width="1"/>
+            <line x1="44" y1="24" x2="44" y2="190" stroke="rgba(236,234,244,.28)" stroke-width="1"/>
+            <line x1="44" y1="153.1" x2="384" y2="153.1" stroke="#6C7196" stroke-width="1" stroke-dasharray="4 4"/>
+            <text class="note" x="48" y="149.1">0.1 eV</text>
+            <polyline points="44.0,30.4 45.1,33.0 46.3,35.6 47.4,38.1 48.5,40.6 49.7,43.0 50.8,45.4 51.9,47.8 53.1,50.1 54.2,52.4 55.3,54.7 56.5,56.9 57.6,59.0 58.7,61.2 59.9,63.3 61.0,65.4 62.1,67.4 63.3,69.4 64.4,71.4 65.5,73.3 66.7,75.2 67.8,77.1 68.9,78.9 70.1,80.7 71.2,82.5 72.3,84.3 73.5,86.0 74.6,87.7 75.7,89.4 76.9,91.0 78.0,92.6 79.1,94.2 80.3,95.8 81.4,97.3 82.5,98.8 83.7,100.3 84.8,101.8 85.9,103.2 87.1,104.7 88.2,106.1 89.3,107.4 90.5,108.8 91.6,110.1 92.7,111.4 93.9,112.7 95.0,114.0 96.1,115.2 97.3,116.4 98.4,117.6 99.5,118.8 100.7,120.0 101.8,121.1 102.9,122.2 104.1,123.3 105.2,124.4 106.3,125.5 107.5,126.6 108.6,127.6 109.7,128.6 110.9,129.6 112.0,130.6 113.1,131.6 114.3,132.5 115.4,133.5 116.5,134.4 117.7,135.3 118.8,136.2 119.9,137.1 121.1,137.9 122.2,138.8 123.3,139.6 124.5,140.4 125.6,141.3 126.7,142.0 127.9,142.8 129.0,143.6 130.1,144.4 131.3,145.1 132.4,145.8 133.5,146.6 134.7,147.3 135.8,148.0 136.9,148.7 138.1,149.3 139.2,150.0 140.3,150.6 141.5,151.3 142.6,151.9 143.7,152.5 144.9,153.2 146.0,153.8 147.1,154.3 148.3,154.9 149.4,155.5 150.5,156.1 151.7,156.6 152.8,157.2 153.9,157.7 155.1,158.2 156.2,158.8 157.3,159.3 158.5,159.8 159.6,160.3 160.7,160.7 161.9,161.2 163.0,161.7 164.1,162.2 165.3,162.6 166.4,163.1 167.5,163.5 168.7,163.9 169.8,164.4 170.9,164.8 172.1,165.2 173.2,165.6 174.3,166.0 175.5,166.4 176.6,166.8 177.7,167.1 178.9,167.5 180.0,167.9 181.1,168.2 182.3,168.6 183.4,169.0 184.5,169.3 185.7,169.6 186.8,170.0 187.9,170.3 189.1,170.6 190.2,170.9 191.3,171.2 192.5,171.6 193.6,171.9 194.7,172.1 195.9,172.4 197.0,172.7 198.1,173.0 199.3,173.3 200.4,173.6 201.5,173.8 202.7,174.1 203.8,174.4 204.9,174.6 206.1,174.9 207.2,175.1 208.3,175.4 209.5,175.6 210.6,175.8 211.7,176.1 212.9,176.3 214.0,176.5 215.1,176.7 216.3,176.9 217.4,177.2 218.5,177.4 219.7,177.6 220.8,177.8 221.9,178.0 223.1,178.2 224.2,178.4 225.3,178.6 226.5,178.7 227.6,178.9 228.7,179.1 229.9,179.3 231.0,179.5 232.1,179.6 233.3,179.8 234.4,180.0 235.5,180.1 236.7,180.3 237.8,180.5 238.9,180.6 240.1,180.8 241.2,180.9 242.3,181.1 243.5,181.2 244.6,181.4 245.7,181.5 246.9,181.6 248.0,181.8 249.1,181.9 250.3,182.0 251.4,182.2 252.5,182.3 253.7,182.4 254.8,182.5 255.9,182.7 257.1,182.8 258.2,182.9 259.3,183.0 260.5,183.1 261.6,183.2 262.7,183.4 263.9,183.5 265.0,183.6 266.1,183.7 267.3,183.8 268.4,183.9 269.5,184.0 270.7,184.1 271.8,184.2 272.9,184.3 274.1,184.4 275.2,184.5 276.3,184.5 277.5,184.6 278.6,184.7 279.7,184.8 280.9,184.9 282.0,185.0 283.1,185.1 284.3,185.1 285.4,185.2 286.5,185.3 287.7,185.4 288.8,185.5 289.9,185.5 291.1,185.6 292.2,185.7 293.3,185.7 294.5,185.8 295.6,185.9 296.7,185.9 297.9,186.0 299.0,186.1 300.1,186.1 301.3,186.2 302.4,186.3 303.5,186.3 304.7,186.4 305.8,186.4 306.9,186.5 308.1,186.6 309.2,186.6 310.3,186.7 311.5,186.7 312.6,186.8 313.7,186.8 314.9,186.9 316.0,186.9 317.1,187.0 318.3,187.0 319.4,187.1 320.5,187.1 321.7,187.2 322.8,187.2 323.9,187.3 325.1,187.3 326.2,187.4 327.3,187.4 328.5,187.4 329.6,187.5 330.7,187.5 331.9,187.6 333.0,187.6 334.1,187.6 335.3,187.7 336.4,187.7 337.5,187.8 338.7,187.8 339.8,187.8 340.9,187.9 342.1,187.9 343.2,187.9 344.3,188.0 345.5,188.0 346.6,188.0 347.7,188.1 348.9,188.1 350.0,188.1 351.1,188.2 352.3,188.2 353.4,188.2 354.5,188.2 355.7,188.3 356.8,188.3 357.9,188.3 359.1,188.4 360.2,188.4 361.3,188.4 362.5,188.4 363.6,188.5 364.7,188.5 365.9,188.5 367.0,188.5 368.1,188.6 369.3,188.6 370.4,188.6 371.5,188.6 372.7,188.7 373.8,188.7 374.9,188.7 376.1,188.7 377.2,188.7 378.3,188.8 379.5,188.8 380.6,188.8 381.7,188.8 382.9,188.8 384.0,188.9" fill="none" stroke="#A9D4FF" stroke-width="2.2"/>
+            <polyline points="44.0,190.0 45.1,190.0 46.3,190.0 47.4,190.0 48.5,190.0 49.7,190.0 50.8,190.0 51.9,190.0 53.1,190.0 54.2,190.0 55.3,190.0 56.5,190.0 57.6,190.0 58.7,190.0 59.9,190.0 61.0,190.0 62.1,190.0 63.3,190.0 64.4,190.0 65.5,190.0 66.7,190.0 67.8,190.0 68.9,190.0 70.1,190.0 71.2,189.9 72.3,189.9 73.5,189.9 74.6,189.9 75.7,189.9 76.9,189.9 78.0,189.8 79.1,189.8 80.3,189.8 81.4,189.8 82.5,189.7 83.7,189.7 84.8,189.6 85.9,189.6 87.1,189.5 88.2,189.5 89.3,189.4 90.5,189.3 91.6,189.2 92.7,189.1 93.9,189.0 95.0,188.9 96.1,188.7 97.3,188.6 98.4,188.4 99.5,188.2 100.7,188.0 101.8,187.8 102.9,187.5 104.1,187.3 105.2,187.0 106.3,186.7 107.5,186.4 108.6,186.0 109.7,185.6 110.9,185.2 112.0,184.8 113.1,184.3 114.3,183.8 115.4,183.3 116.5,182.7 117.7,182.1 118.8,181.5 119.9,180.8 121.1,180.1 122.2,179.3 123.3,178.5 124.5,177.7 125.6,176.8 126.7,175.9 127.9,174.9 129.0,173.9 130.1,172.8 131.3,171.7 132.4,170.6 133.5,169.4 134.7,168.1 135.8,166.8 136.9,165.5 138.1,164.1 139.2,162.7 140.3,161.2 141.5,159.7 142.6,158.1 143.7,156.5 144.9,154.8 146.0,153.1 147.1,151.4 148.3,149.6 149.4,147.8 150.5,145.9 151.7,144.0 152.8,142.1 153.9,140.1 155.1,138.1 156.2,136.0 157.3,134.0 158.5,131.9 159.6,129.7 160.7,127.6 161.9,125.4 163.0,123.2 164.1,121.0 165.3,118.8 166.4,116.5 167.5,114.3 168.7,112.0 169.8,109.7 170.9,107.5 172.1,105.2 173.2,102.9 174.3,100.6 175.5,98.3 176.6,96.1 177.7,93.8 178.9,91.5 180.0,89.3 181.1,87.1 182.3,84.9 183.4,82.7 184.5,80.5 185.7,78.3 186.8,76.2 187.9,74.1 189.1,72.0 190.2,70.0 191.3,68.0 192.5,66.0 193.6,64.0 194.7,62.1 195.9,60.2 197.0,58.4 198.1,56.6 199.3,54.8 200.4,53.1 201.5,51.5 202.7,49.8 203.8,48.2 204.9,46.7 206.1,45.2 207.2,43.8 208.3,42.4 209.5,41.1 210.6,39.8 211.7,38.5 212.9,37.3 214.0,36.2 215.1,35.1 216.3,34.1 217.4,33.1 218.5,32.1 219.7,31.3 220.8,30.4 221.9,29.7 223.1,28.9 224.2,28.3 225.3,27.6 226.5,27.1 227.6,26.5 228.7,26.1 229.9,25.6 231.0,25.3 232.1,24.9 233.3,24.7 234.4,24.4 235.5,24.3 236.7,24.1 237.8,24.0 238.9,24.0 240.1,24.0 241.2,24.0 242.3,24.1 243.5,24.3 244.6,24.4 245.7,24.7 246.9,24.9 248.0,25.2 249.1,25.5 250.3,25.9 251.4,26.3 252.5,26.8 253.7,27.2 254.8,27.7 255.9,28.3 257.1,28.9 258.2,29.5 259.3,30.1 260.5,30.8 261.6,31.5 262.7,32.2 263.9,32.9 265.0,33.7 266.1,34.5 267.3,35.3 268.4,36.2 269.5,37.0 270.7,37.9 271.8,38.8 272.9,39.8 274.1,40.7 275.2,41.7 276.3,42.7 277.5,43.6 278.6,44.7 279.7,45.7 280.9,46.7 282.0,47.8 283.1,48.9 284.3,49.9 285.4,51.0 286.5,52.1 287.7,53.2 288.8,54.4 289.9,55.5 291.1,56.6 292.2,57.8 293.3,58.9 294.5,60.1 295.6,61.2 296.7,62.4 297.9,63.6 299.0,64.8 300.1,65.9 301.3,67.1 302.4,68.3 303.5,69.5 304.7,70.7 305.8,71.8 306.9,73.0 308.1,74.2 309.2,75.4 310.3,76.6 311.5,77.8 312.6,78.9 313.7,80.1 314.9,81.3 316.0,82.5 317.1,83.6 318.3,84.8 319.4,86.0 320.5,87.1 321.7,88.3 322.8,89.4 323.9,90.5 325.1,91.7 326.2,92.8 327.3,93.9 328.5,95.1 329.6,96.2 330.7,97.3 331.9,98.4 333.0,99.5 334.1,100.6 335.3,101.6 336.4,102.7 337.5,103.8 338.7,104.8 339.8,105.9 340.9,106.9 342.1,108.0 343.2,109.0 344.3,110.0 345.5,111.0 346.6,112.0 347.7,113.0 348.9,114.0 350.0,115.0 351.1,115.9 352.3,116.9 353.4,117.8 354.5,118.8 355.7,119.7 356.8,120.6 357.9,121.6 359.1,122.5 360.2,123.4 361.3,124.2 362.5,125.1 363.6,126.0 364.7,126.9 365.9,127.7 367.0,128.6 368.1,129.4 369.3,130.2 370.4,131.0 371.5,131.8 372.7,132.6 373.8,133.4 374.9,134.2 376.1,135.0 377.2,135.8 378.3,136.5 379.5,137.3 380.6,138.0 381.7,138.7 382.9,139.4 384.0,140.2" fill="none" stroke="#68B2FF" stroke-width="2.2" stroke-dasharray="5 4"/>
+            <line id="mark" x1="200" y1="20" x2="200" y2="192" stroke="rgba(236,234,244,.55)" stroke-width="1"/>
+            <circle id="dotE" cx="200" cy="120" r="4.5" fill="#A9D4FF"/>
+            <circle id="dotK" cx="200" cy="120" r="4.5" fill="#68B2FF"/>
+            <text class="note g" x="52" y="20">&#916;E_ST</text>
+            <text class="note v" x="120" y="20">k_RISC (relative)</text>
+            <text class="note" x="44" y="204">2.8 &#197;</text>
+            <text class="note" x="384" y="204" text-anchor="end">5.5 &#197;</text>
+          </svg>
+        </div>
+
+        <dl class="exp-out">
+          <div><dt>&#916;E<sub>ST</sub></dt><dd id="oGap">&nbsp;</dd></div>
+          <div><dt>k<sub>RISC</sub> relative</dt><dd id="oK">&nbsp;</dd></div>
+          <div><dt>Oscillator strength</dt><dd id="oF">&nbsp;</dd></div>
+        </dl>
+        <p class="exp-verdict" id="verdict"></p>
+        <p class="exp-note">This is an illustrative model, not a calculation on a real molecule. The exchange integral decays exponentially with separation. Spin-orbit coupling and oscillator strength decay with it. k<sub>RISC</sub> follows an Arrhenius factor in &#916;E<sub>ST</sub> at 298&nbsp;K. It shows the textbook view, where distance alone sets the trade-off. My STF-DBTS project finds this view fails there. There, overlap and a local-excitation admixture set the gap and brightness.</p>
+      </div>
+<script>
+(function(){
+  var sl=document.getElementById('dslider'); if(!sl) return;
+  var kT=0.025693, D0=2.8, D1=5.5, KMAX=0.03280524775850338, LO=3.601, HI=3.997;
+  var gap=function(d){ return 0.30*Math.exp(-1.83*(d-3.0)); };
+  var soc=function(d){ return Math.exp(-0.90*(d-3.0)); };
+  var fos=function(d){ return Math.exp(-1.90*(d-3.0)); };
+  var kr =function(d){ return soc(d)*soc(d)*Math.exp(-gap(d)/kT); };
+  var X=function(d){ return 44+(d-D0)/(D1-D0)*340; };
+  var el=function(i){ return document.getElementById(i); };
+  function draw(){
+    var d=parseFloat(sl.value), g=gap(d), k=kr(d)/KMAX, f=fos(d);
+    el('dout').textContent=d.toFixed(2)+' \u00C5';
+    var sep=40+(d-D0)/(D1-D0)*92;
+    el('deckA').setAttribute('cy', (110-sep/2).toFixed(1));
+    el('deckD').setAttribute('cy', (110+sep/2).toFixed(1));
+    el('dimline').setAttribute('y1',(110-sep/2).toFixed(1));
+    el('dimline').setAttribute('y2',(110+sep/2).toFixed(1));
+    el('carrier').setAttribute('cy',(110+sep/2).toFixed(1));
+    el('carrier').setAttribute('opacity', Math.max(0.12, Math.min(1, f*1.6)).toFixed(2));
+    var x=X(d);
+    el('mark').setAttribute('x1',x.toFixed(1)); el('mark').setAttribute('x2',x.toFixed(1));
+    el('dotE').setAttribute('cx',x.toFixed(1));
+    el('dotE').setAttribute('cy',(190-Math.min(g,0.45)/0.45*166).toFixed(1));
+    el('dotK').setAttribute('cx',x.toFixed(1));
+    el('dotK').setAttribute('cy',(190-k*166).toFixed(1));
+    el('oGap').textContent=g.toFixed(3)+' eV';
+    el('oK').textContent=(k*100).toFixed(0)+'%';
+    el('oF').textContent=(f*100).toFixed(0)+'%';
+    var v=el('verdict');
+    if(d<LO){ v.textContent='Gap too wide. Heat cannot lift triplets back to S\u2081.'; v.className='exp-verdict warn'; }
+    else if(d>HI){ v.textContent='Past the window. RISC is fast, but oscillator strength is gone. A dark emitter.'; v.className='exp-verdict warn'; }
+    else { v.textContent='In the window. The gap allows RISC, and coupling holds.'; v.className='exp-verdict'; }
+  }
+  sl.addEventListener('input', draw); draw();
+})();
+</script>
+
   <h2>What actually limits the device</h2>
 
   <p>A small gap is needed but far from enough. The rate that matters is <code>k_RISC</code>. It depends on spin-orbit coupling as much as on the gap.</p>
@@ -593,5 +681,8 @@ K = ∫∫ φ_H(r₁) φ_L(r₁) · (1/r₁₂) · φ_H(r₂) φ_L(r₂) dr₁ d
 })();
 </script>
 
+<script src="../assets/site.js" defer></script>
+<script src="../assets/toc.js" defer></script>
+<script data-goatcounter="https://mehedi-hasan29.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>

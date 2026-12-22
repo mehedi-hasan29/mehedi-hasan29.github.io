@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<title>STF-DBTS, MD. Mehedi Hasan Moon</title>
+<meta name="description" content="What sets the gap and the brightness in STF-DBTS, a through-space charge-transfer TADF emitter.">
+<meta property="og:title" content="STF-DBTS: gap and brightness in a TADF emitter">
+<meta property="og:description" content="Excited states of through-space charge-transfer TADF emitters.">
+<meta property="og:type" content="article">
+<meta property="og:image" content="https://mehedi-hasan29.github.io/assets/og-card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="STF-DBTS: gap and brightness in a TADF emitter">
+<meta name="twitter:description" content="Excited states of through-space charge-transfer TADF emitters.">
+<meta name="twitter:image" content="https://mehedi-hasan29.github.io/assets/og-card.png">
+<meta property="og:url" content="https://mehedi-hasan29.github.io/research/stf-dbts.html">
+<meta name="author" content="MD. Mehedi Hasan Moon">
+<meta name="theme-color" content="#0E0F11">
+<link rel="canonical" href="https://mehedi-hasan29.github.io/research/stf-dbts.html">
+<link rel="alternate" type="application/rss+xml" title="Notes by MD. Mehedi Hasan Moon" href="https://mehedi-hasan29.github.io/feed.xml">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23141642%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%275%27 fill=%27%239B87FF%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%275%27 fill=%27%235CD79C%27/%3E%3C/svg%3E">
+
+<link rel="preload" href="../assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="../assets/fonts.css" rel="stylesheet">
+<link href="../assets/home.css" rel="stylesheet">
+</head>
+<body>
+<header class="bar" id="bar">
+  <div class="wrap">
+    <b><a href="../index.html#top">Mehedi Hasan Moon</a></b>
+    <nav id="nav" aria-label="Sections">
+      <a href="../index.html#research">Research</a>
+      <a href="../index.html#talk">Talk</a>
+      <a href="../index.html#about">About</a>
+      <a href="../index.html#notes">Notes</a>
+      <a href="../index.html#record">Record</a>
+      <a href="../index.html#contact">Contact</a>
+    </nav>
+    <a class="solid" href="../cv.html">CV</a>
+    <button id="menu" type="button" aria-expanded="false" aria-controls="nav">Menu</button>
+  </div>
+</header>
+<main class="wrap paper" id="top">
+<div class="body">
+  <h1>STF-DBTS</h1>
+  <p class="full">Local-Excitation Interference, Not Donor&ndash;Acceptor Distance, Controls the Radiative Strength of a Through-Space Charge-Transfer TADF Emitter</p>
+  <dl class="facts">
+    <div><dt>Period</dt><dd>July 2026 to present</dd></div>
+    <div><dt>With</dt><dd>Prof. Dr. Nazia Chawdhury, Organic Optoelectronics Lab, SUST</dd></div>
+    <div><dt>Method</dt><dd>TD-DFT at ωB97X-D/def2-SVP in CPCM toluene</dd></div>
+    <div><dt>Software</dt><dd>Gaussian 16, PySCF, Multiwfn</dd></div>
+    <div><dt>Presented</dt><dd>Oral talk at ICPS-2026, December 2026</dd></div>
+  </dl>
+  <div class="ask"><p>Can one geometry give a small gap and bright emission?</p></div>
+
+  <h2>The molecule</h2>
+  <p>STF-DBTS is a reported TADF emitter.<sup><a href="#references">1</a></sup> An acridine donor faces a DBTS acceptor. A fluorene unit holds both in place. Charge moves between them through space.</p>
+  <p>One single bond joins the acceptor to the fluorene. I rotate the acceptor about that bond. Then I follow three things together. They are the exchange integral K, the singlet-triplet gap and the transition dipole.</p>
+  <div class="lab one"><div class="view"><canvas id="mol" tabindex="0" role="img" aria-label="STF-DBTS in three dimensions. Drag or use the arrow keys to turn it."></canvas></div></div>
+  <figcaption>My optimised minimum, without hydrogens. Blue is the donor and orange is the acceptor. The dotted line is 4.12&nbsp;Å. Drag to turn it.</figcaption>
+
+  <h2>One dataset, three gaps</h2>
+  <p>Local triplets split the triplet charge-transfer configuration over twelve states. So the gap depends on how the states are combined.</p>
+  <div class="gaps"><ul>
+        <li><b>+1032 <small>meV</small></b><span>Adiabatic on both sides. The two states use different orbital pairs.</span></li>
+        <li><b>−21 <small>meV</small></b><span>One adiabatic state, one diabatic state. The result is unphysical.</span></li>
+        <li class="yes"><b>+50.6 <small>meV</small></b><span>Diabatic on both spin manifolds. Only this measures the exchange splitting.</span></li>
+      </ul></div>
+
+  <h2>What I find</h2>
+  <p>The usual rule says distance sets the trade-off. In STF-DBTS, that rule does not hold.</p>
+  <p>The exchange integral follows orbital overlap (r&nbsp;=&nbsp;0.92), not stacking distance. The brightness has another cause. A small acridine-local excitation mixes into the S<sub>1</sub> state. It interferes with the charge-transfer part.</p>
+  <p>So the gap and the brightness do not change in proportion.</p>
+
+  <h2>What comes next</h2>
+  <p>We are preparing this work for a journal. The full results will appear here after publication. Until then, I am happy to discuss them by email.</p>
+
+  <h2 id="references">Reference</h2>
+  <ol>
+    <li>Yang et al., <i>J. Org. Chem.</i>, 2020. The molecule and its measured data.</li>
+  </ol>
+  <div class="next"><a class="solid" href="mailto:mehedi39@student.sust.edu?subject=STF-DBTS">Ask me about this work</a><a href="../index.html#research">All research</a></div>
+</div>
+<nav class="toc"></nav>
+</main>
+<script src="../assets/molecule.js"></script>
+<script>
+new Molecule(document.getElementById('mol'), { yaw: 2.95, pitch: .2, spin: .002, measure: true, bg: [23, 25, 28], spanX: 14, spanY: 12.8 });
+(function () {
+  var bar = document.getElementById('bar'), m = document.getElementById('menu');
+  m.addEventListener('click', function () { var o = bar.classList.toggle('open'); m.setAttribute('aria-expanded', o); m.textContent = o ? 'Close' : 'Menu'; });
+})();
+</script>
+<script src="../assets/toc.js"></script>
+<script data-goatcounter="https://mehedi-hasan29.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
+</body>
+</html>

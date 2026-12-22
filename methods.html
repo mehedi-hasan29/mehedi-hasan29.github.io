@@ -15,19 +15,18 @@
 <meta name="twitter:image" content="https://mehedi-hasan29.github.io/assets/og-card.png">
 <link rel="alternate" type="application/rss+xml" title="Notes" href="https://mehedi-hasan29.github.io/feed.xml">
 <meta name="author" content="MD. Mehedi Hasan Moon">
-<meta name="theme-color" content="#191339">
+<meta name="theme-color" content="#0E0F11">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%277%27 fill=%27%23141642%27/%3E%3Ccircle cx=%2711%27 cy=%2716%27 r=%275%27 fill=%27%239B87FF%27/%3E%3Ccircle cx=%2721%27 cy=%2716%27 r=%275%27 fill=%27%235CD79C%27/%3E%3C/svg%3E">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet">
+<link rel="preload" href="assets/fonts/mona-sans-latin-wdth-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link href="assets/fonts.css" rel="stylesheet">
 <style>
 /* ============ spectral token system ============ */
 :root{
-  --violet:#9B87FF;
-  --indigo:#7FA6FF;
-  --cyan:#5FD0E8;
-  --teal:#4FD5C0;
-  --green:#5CD79C;
+  --violet:#68B2FF;
+  --indigo:#68B2FF;
+  --cyan:#FF965C;
+  --teal:#FF965C;
+  --green:#A9D4FF;
 
   --paper:#ECEAF4;
   --soft:#C3C2D6;
@@ -75,7 +74,7 @@ sub{ font-size:.66em; }
 .rail{
   position:fixed; left:20px; top:110px; bottom:52px; width:3px;
   border-radius:3px; z-index:40;
-  background:linear-gradient(180deg,#9B87FF 0%,#7FA6FF 30%,#5FD0E8 55%,#4FD5C0 78%,#5CD79C 100%);
+  background:linear-gradient(180deg,#68B2FF 0%,#68B2FF 30%,#FF965C 55%,#FF965C 78%,#A9D4FF 100%);
   opacity:.28;
 }
 .rail-marker{
@@ -121,7 +120,7 @@ sub{ font-size:.66em; }
   margin:26px 0 0; max-width:27ch; text-wrap:balance;
 }
 .hero h1 em{ font-style:normal; color:var(--green);
-  text-shadow:0 0 38px rgba(92,215,156,.5),0 0 12px rgba(92,215,156,.25); }
+  text-shadow:0 0 38px rgba(169,212,255,.5),0 0 12px rgba(169,212,255,.25); }
 .lede{
   font-size:1.18rem; font-weight:300; color:var(--soft);
   max-width:58ch; margin:32px 0 0;
@@ -349,7 +348,7 @@ sub{ font-size:.66em; }
 .fig figcaption em{ font-style:normal; color:var(--soft); }
 
 .hole{ stroke:var(--indigo); fill:var(--indigo); }
-.elec{ stroke:#FF8A6B; fill:#FF8A6B; }
+.elec{ stroke:#FF965C; fill:#FF965C; }
 .deck{ fill:rgba(236,234,244,.04); stroke:rgba(236,234,244,.28); stroke-width:1.4; }
 .dline{ stroke:var(--paper); stroke-width:1.2; stroke-dasharray:4 4; fill:none; }
 
@@ -403,7 +402,7 @@ sub{ font-size:.66em; }
 .article strong{ color:var(--paper); font-weight:500; }
 .article code{
   font-family:var(--mono); font-size:.86em; color:var(--cyan);
-  background:rgba(95,208,232,.09); padding:2px 6px; border-radius:4px;
+  background:rgba(255,150,92,.09); padding:2px 6px; border-radius:4px;
 }
 .article pre{
   font-family:var(--mono); font-size:13px; line-height:1.75; color:var(--soft);
@@ -451,6 +450,7 @@ sub{ font-size:.66em; }
   .endnote{ color:#555 !important; }
 }
 </style>
+<link href="assets/site.css" rel="stylesheet">
 </head>
 <body style="--accent:var(--cyan)">
 
@@ -458,12 +458,12 @@ sub{ font-size:.66em; }
 <header class="masthead">
   <div class="shell">
     <a class="wordmark" href="index.html"><b>Mehedi Hasan Moon</b><span>Physics, SUST</span></a>
-    <nav class="nav"><a href="index.html#kit">Toolkit</a><a href="index.html#notes">Notes</a></nav>
+    <nav class="nav"><a href="index.html#about">Toolkit</a><a href="index.html#notes">Notes</a></nav>
   </div>
 </header>
 
 <article class="article" id="main">
-  <a class="back" href="index.html#kit">Back to site</a>
+  <a class="back" href="index.html#about">Back to site</a>
   <h1>Methods and reproducibility</h1>
   <p class="byline">How I set up, check and report a calculation</p>
 
@@ -542,5 +542,8 @@ formchk molecule.chk molecule.fch</code></pre>
 <script>
 document.querySelectorAll('.yr').forEach(function(e){ e.textContent = new Date().getFullYear(); });
 </script>
+<script src="assets/site.js" defer></script>
+<script src="assets/toc.js" defer></script>
+<script data-goatcounter="https://mehedi-hasan29.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </body>
 </html>
