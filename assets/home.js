@@ -19,16 +19,13 @@
   }, { rootMargin: '-30% 0px -65% 0px' });
   links.forEach(function (a) { spy.observe(document.querySelector(a.hash)); });
 
-  // opening molecule, with labels that follow it
-  function place(el, p, side) { el.style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px) translate(' + (side < 0 ? '-100%' : '0') + ',-50%)'; }
-  new Molecule($('mol'), {
-    yaw: 3.32, pitch: .1, spin: .0022, measure: true, spanX: 13.2, spanY: 13.4, cx: .52, cy: .47,
-    onframe: function (c) {
-      var d = c.donor, a = c.acceptor, s = d[0] < a[0] ? -1 : 1, off = 1.35 * d[3], w = $('mol').clientWidth;
-      place($('tagD'), [Math.max(56, Math.min(w - 56, d[0] + s * off)), d[1] + 1.95 * c.donor[3]], s);
-      place($('tagA'), [Math.max(78, Math.min(w - 78, a[0] - s * off * 1.4)), a[1] + 2.3 * c.acceptor[3]], -s);
-    }
-  });
+  // show the small name only when the big one has left the screen
+  new IntersectionObserver(function (es) {
+    bar.classList.toggle('named', es[es.length - 1].isIntersecting);
+  }, { rootMargin: '-72px 0px 0px 0px' }).observe(document.querySelector('.hero h1'));
+
+  // opening molecule
+  new Molecule($('mol'), { yaw: 3.32, pitch: .1, spin: .0022, measure: true, spanX: 13.2, spanY: 13.4, cx: .52, cy: .47 });
 
   // turn the acceptor, as an illustration
   var lab = new Molecule($('mol2'), { yaw: 2.95, pitch: .22, bg: [23, 25, 28], spanX: 14, spanY: 12.8 });
