@@ -1,4 +1,4 @@
-<a href="https://mehedi-hasan29.github.io"><img src="https://mehedi-hasan29.github.io/assets/share-card.png" alt="Mehedi Hasan Moon. Excited states in OLED emitters. Organic optoelectronics." width="100%"></a>
+<a href="https://mehedi-hasan29.github.io"><img src="assets/share-card.png" alt="Mehedi Hasan Moon. Excited states in OLED emitters. Organic optoelectronics." width="100%"></a>
 
 I study how OLED molecules turn dark excitons back into light. I am an M.S. physics student at SUST, Bangladesh. I am applying for PhD positions for Fall 2027.
 
