@@ -11,7 +11,7 @@ Research project, Jul 2026 to present. Supervisor: Prof. Dr. Nazia Chawdhury.<br
 I gave an oral talk on this work at ICPS-2026. [Read about the project](https://mehedi-hasan29.github.io/research/stf-dbts.html)
 
 **Bridge-Dependent Emission Tuning and Radiative-Rate Suppression in a Donor–Acceptor [3.3]Paracyclophane Series: A Gas-Phase TD-DFT Study**<br>
-Manuscript from my M.S. thesis. With Mohammad Afsar Uddin and Nazia Chawdhury.<br>
+Submitted to a journal. From my M.S. thesis. With Mohammad Afsar Uddin and Nazia Chawdhury.<br>
 Five molecules differ only in the bridge. I study how the bridge shapes emission.
 
 **Time-dependent neutrino emission from neutron-capture processes**<br>
